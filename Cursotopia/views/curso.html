@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detalle del curso - Cursotopia</title>
+  <link rel="stylesheet" href="/Cursotopia/css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a class="brand" href="index.html"><span class="brand-mark">C</span>Cursotopia</a>
+      <div class="nav-links">
+        <a class="nav-link" href="index.html">Catálogo</a>
+        <a class="nav-link" href="estudiante.html">Mis cursos</a>
+        <button class="btn btn-outline btn-sm" onclick="cerrarSesion()">Salir</button>
+      </div>
+    </div>
+  </nav>
+  <main class="page">
+    <div class="container">
+      <p id="curso-mensaje" role="status"></p>
+      <div id="detalle-curso"></div>
+      <section id="curso-resenas" class="course-card course-body" aria-live="polite"></section>
+    </div>
+  </main>
+  <script src="https://js.stripe.com/v3/"></script>
+  <script src="/Cursotopia/js/validaciones.js"></script>
+  <script src="/Cursotopia/js/portal.js"></script>
+</body>
+</html>
