@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Diploma de Finalización - Cursotopia</title>
+  <link rel="stylesheet" href="/Cursotopia/css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a class="brand" href="index.html"><span class="brand-mark">C</span>Cursotopia</a>
+      <div class="nav-links"></div>
+    </div>
+  </nav>
+  <main class="page">
+    <div class="container">
+      <div class="diploma-box" id="diploma-datos">
+        <h3 style="color: var(--text-muted); text-transform: uppercase; letter-spacing: 2px; margin: 0;">Reconocimiento Académico</h3>
+        <h1 style="font-size: 36px; color: var(--primary); margin: 15px 0 5px;">CURSOTOPIA</h1>
+        <p>Otorga el presente certificado a:</p>
+        <h2 id="diploma-nombre-alumno" style="font-size: 28px; text-decoration: underline; margin: 20px 0; color: #ffffff;">Cargando...</h2>
+        <p>Por haber concluido satisfactoriamente el curso <strong id="diploma-curso">Cargando...</strong>.</p>
+        <div style="display:flex;justify-content:space-around;margin-top:40px;border-top:1px solid var(--line);padding-top:20px">
+          <div><strong id="diploma-certificador" style="display:block;color:#fff">Cargando...</strong><small>Quien certifica</small></div>
+          <div><strong id="diploma-fecha" style="display:block;color:#fff">Cargando...</strong><small>Fecha de finalización</small></div>
+        </div>
+        <p>Folio: <strong id="diploma-folio">—</strong></p>
+        <p id="diploma-mensaje" role="status"></p>
+        <button class="btn btn-primary" onclick="window.print()">Imprimir / Guardar PDF</button>
+      </div>
+    </div>
+  </main>
+  <script src="/Cursotopia/js/validaciones.js"></script>
+  <script src="/Cursotopia/js/portal.js"></script>
+</body>
+</html>

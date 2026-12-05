@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mensajes del curso - Cursotopia</title>
+  <link rel="stylesheet" href="/Cursotopia/css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a class="brand" href="index.html"><span class="brand-mark">C</span>Cursotopia</a>
+      <div class="nav-links"></div>
+    </div>
+  </nav>
+  <main class="page">
+    <div class="container">
+      <h1 class="page-title">Mensajería privada del curso</h1>
+      <p id="mensajes-mensaje" role="status"></p>
+      <section class="messages-layout">
+        <aside class="course-card course-body">
+          <h2>Conversaciones</h2>
+          <div id="mensajes-bandeja" class="inbox-list" aria-live="polite"></div>
+        </aside>
+        <section class="course-card course-body">
+          <h2 id="mensajes-curso">Elige una conversación</h2>
+          <div id="mensajes-contenido" class="messages-list" aria-live="polite"></div>
+          <form id="form-mensaje" hidden>
+            <div class="field">
+              <label for="mensaje-texto">Escribe tu mensaje</label>
+              <textarea id="mensaje-texto" maxlength="5000" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Enviar mensaje</button>
+          </form>
+        </section>
+      </section>
+    </div>
+  </main>
+  <script src="/Cursotopia/js/validaciones.js"></script>
+  <script src="/Cursotopia/js/portal.js"></script>
+</body>
+</html>

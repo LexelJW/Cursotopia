@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prueba de pagos - Cursotopia</title>
+  <link rel="stylesheet" href="/Cursotopia/css/style.css">
+</head>
+<body>
+  <main class="page">
+    <div class="container course-card course-body">
+      <h1>Pagos de cursos</h1>
+      <p>Los pagos con tarjeta se procesan desde el detalle de un curso mediante Stripe. El servidor verifica el importe y confirma la transacción con Stripe antes de activar el acceso.</p>
+      <h2>Configurar Stripe en XAMPP</h2>
+      <p>En esta instalación, configura las claves en <code>E:\XAMPP REAL\Xampp\apache\conf\httpd.conf</code>. Agrega las directivas fuera de los bloques <code>&lt;Directory&gt;</code> y <code>&lt;VirtualHost&gt;</code>, usando claves del mismo modo:</p>
+      <pre><code>SetEnv STRIPE_SECRET_KEY "REEMPLAZA_LOCALMENTE_CON_TU_CLAVE_SECRETA"
+SetEnv STRIPE_PUBLISHABLE_KEY "REEMPLAZA_LOCALMENTE_CON_TU_CLAVE_PUBLICABLE"</code></pre>
+      <p>Reemplaza los marcadores localmente y reinicia Apache desde el XAMPP Control Panel. No guardes las claves reales en el repositorio, HTML o JavaScript. Puedes verificar la configuración en <code>http://localhost/Cursotopia/api.php?action=stripe-config</code>; el endpoint devuelve solamente la clave publicable.</p>
+      <p>Las transferencias quedan pendientes hasta que un administrador verifique el depósito.</p>
+      <a class="btn btn-primary" href="/Cursotopia/views/index.html">Ir al catálogo</a>
+    </div>
+  </main>
+</body>
+</html>

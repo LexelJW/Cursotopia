@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cursotopia - Plataforma de Cursos</title>
+  <link rel="stylesheet" href="/Cursotopia/css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a class="brand" href="index.html"><span class="brand-mark">C</span>Cursotopia</a>
+      <div class="nav-search">
+        <input id="buscar-cursos" type="search" placeholder="Buscar cursos por título...">
+        <button type="button" aria-label="Buscar">🔍</button>
+      </div>
+      <div class="nav-links" id="nav-dynamic-links">
+        <a class="nav-link" href="#catalogo">Explorar</a>
+        <a class="nav-link" href="login.html">Iniciar Sesión</a>
+        <a class="nav-link btn btn-primary btn-sm" href="registro.html">Registrarse</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="page">
+    <div class="container">
+      <section class="hero">
+        <div>
+          <h1>Convierte tu curiosidad en habilidades.</h1>
+          <p>Descubre cursos prácticos impartidos por profesores capacitados.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="registro.html">Crear Cuenta</a>
+            <a class="btn btn-outline" href="#catalogo">Explorar Cursos</a>
+          </div>
+        </div>
+        <div class="hero-art">
+          <img src="/Cursotopia/img/logo.png" alt="Cursotopia" class="hero-card">
+        </div>
+      </section>
+
+      <div class="section-head" id="catalogo">
+        <h2>Catálogo de Cursos Disponibles</h2>
+      </div>
+      <nav id="categorias-destacadas" class="category-pills" aria-label="Categorías de cursos"></nav>
+      <section>
+        <div class="section-head"><h2>Mejor calificados</h2></div>
+        <div class="grid" id="cursos-mejor-calificados"></div>
+      </section>
+      <section>
+        <div class="section-head"><h2>Más vendidos</h2></div>
+        <div class="grid" id="cursos-mas-vendidos"></div>
+      </section>
+      <section>
+        <div class="section-head"><h2>Más recientes</h2></div>
+        <div class="grid" id="cursos-mas-recientes"></div>
+      </section>
+      <div class="catalog-filters">
+        <label>Título <input id="buscar-titulo" type="search" placeholder="Buscar por título"></label>
+        <label>Instructor <input id="filtro-instructor" type="search" placeholder="Nombre del instructor"></label>
+        <label>Categoría <select id="filtro-categoria"><option value="">Todas las categorías</option></select></label>
+        <label>Publicado desde <input id="fecha-desde" type="date"></label>
+        <label>Publicado hasta <input id="fecha-hasta" type="date"></label>
+      </div>
+      <p id="catalogo-mensaje" role="status"></p>
+      <div class="grid" id="catalogo-cursos"></div>
+    </div>
+  </main>
+
+  <script src="/Cursotopia/js/validaciones.js"></script>
+  <script src="/Cursotopia/js/portal.js"></script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crear Cuenta - Cursotopia</title>
+  <link rel="stylesheet" href="/Cursotopia/css/style.css">
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a class="brand" href="index.html"><span class="brand-mark">C</span>Cursotopia</a>
+    </div>
+  </nav>
+
+  <main class="auth-page">
+    <form class="auth-card" id="register-form" onsubmit="return validarRegistro(event)">
+      <h1>Registro</h1>
+      <hr>
+      <div class="field">
+        <label for="reg-name">Nombre completo</label>
+        <input id="reg-name" type="text" required placeholder="Ej. Juan Pérez">
+      </div>
+      <div class="field">
+        <label for="reg-email">Correo electrónico</label>
+        <input id="reg-email" type="email" required placeholder="correo@ejemplo.com">
+      </div>
+      <div class="field">
+        <label for="reg-password">Contraseña</label>
+        <input id="reg-password" type="password" required placeholder="••••••••">
+        <small style="color: var(--text-muted); font-size: 11px; display: block; margin-top: 6px;">
+          Requisito: Mínimo 8 caracteres, 1 mayúscula, 1 número y 1 carácter especial ($#%...)
+        </small>
+      </div>
+      <div class="field">
+        <label for="reg-role">Tipo de usuario</label>
+        <select id="reg-role">
+          <option value="student">Alumno</option>
+          <option value="teacher">Profesor / Instructor</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="reg-genero">Género (opcional)</label>
+        <select id="reg-genero">
+          <option value="">Prefiero no indicar</option>
+          <option value="Masculino">Masculino</option>
+          <option value="Femenino">Femenino</option>
+          <option value="Otro">Otro</option>
+          <option value="Prefiero no decir">Prefiero no decir</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="reg-fecha-nacimiento">Fecha de nacimiento (opcional)</label>
+        <input id="reg-fecha-nacimiento" type="date">
+      </div>
+      <div class="field">
+        <label for="reg-foto">URL o ruta de avatar (opcional)</label>
+        <input id="reg-foto" type="text" maxlength="255" placeholder="/Cursotopia/img/logo.png">
+        <input id="reg-foto-file" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp">
+      </div>
+      <button class="btn btn-primary full" type="submit">Registrarme</button>
+      <span id="mensaje-error" class="error-msg"></span>
+      <div class="auth-footer">
+        ¿Ya tienes cuenta? <a href="login.html">Inicia sesión</a>
+      </div>
+    </form>
+  </main>
+
+  <script src="/Cursotopia/js/validaciones.js"></script>
+</body>
+</html>

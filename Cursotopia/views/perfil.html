@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mi Perfil - Cursotopia</title>
+  <link rel="stylesheet" href="/Cursotopia/css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a class="brand" href="index.html"><span class="brand-mark">C</span>Cursotopia</a>
+      <div class="nav-links"></div>
+    </div>
+  </nav>
+  <main class="page">
+    <div class="container">
+      <h1 class="page-title">Mi Perfil</h1>
+      <p id="perfil-mensaje" role="status"></p>
+      <section class="course-card course-body profile-layout">
+        <div class="profile-summary">
+          <img id="perfil-avatar" class="profile-avatar" src="/Cursotopia/img/logo.png" alt="Avatar actual">
+          <p>Fecha de registro: <strong id="perfil-fecha-ingreso">—</strong></p>
+          <p>Último cambio: <strong id="perfil-fecha-actualizacion">—</strong></p>
+        </div>
+        <form id="form-perfil">
+          <div class="field"><label for="perfil-nombre">Nombre</label><input id="perfil-nombre" required maxlength="150"></div>
+          <div class="field"><label for="perfil-email">Correo electrónico</label><input id="perfil-email" type="email" required maxlength="180"></div>
+          <div class="field">
+            <label for="perfil-genero">Género</label>
+            <select id="perfil-genero">
+              <option value="">Prefiero no indicar</option>
+              <option value="Masculino">Masculino</option>
+              <option value="Femenino">Femenino</option>
+              <option value="Otro">Otro</option>
+              <option value="Prefiero no decir">Prefiero no decir</option>
+            </select>
+          </div>
+          <div class="field"><label for="perfil-fecha-nacimiento">Fecha de nacimiento</label><input id="perfil-fecha-nacimiento" type="date"></div>
+          <div class="field">
+            <label for="perfil-foto">URL o ruta del avatar</label>
+            <input id="perfil-foto" type="text" maxlength="255">
+            <input type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" data-upload-target="perfil-foto" data-upload-type="avatar">
+          </div>
+          <div class="field">
+            <label for="perfil-password">Nueva contraseña (opcional)</label>
+            <input id="perfil-password" type="password" autocomplete="new-password">
+            <small class="help-text">Mínimo 8 caracteres, una mayúscula, un número y un carácter especial.</small>
+          </div>
+          <button type="submit" class="btn btn-primary">Guardar cambios</button>
+        </form>
+      </section>
+    </div>
+  </main>
+  <script src="/Cursotopia/js/validaciones.js"></script>
+  <script src="/Cursotopia/js/portal.js"></script>
+</body>
+</html>
