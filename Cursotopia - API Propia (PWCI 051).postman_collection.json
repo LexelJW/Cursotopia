@@ -1,0 +1,556 @@
+{
+  "info": {
+    "_postman_id": "9264af6f-d9a9-44b0-9a37-235776bd129a",
+    "name": "Cursotopia - API Propia (PWCI 051)",
+    "description": "Colección de pruebas para la API propia de Cursotopia (/Cursotopia/api.php). Incluye casos de éxito y de error (400, 401, 403, 404, 405, 409) organizadas por rol y flujo funcional.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "59180224",
+    "_collection_link": "https://go.postman.co/collection/59180224-9264af6f-d9a9-44b0-9a37-235776bd129a?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "1. Públicos y Catálogo",
+      "item": [
+        {
+          "name": "GET Cursos activos (Éxito 200)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}?action=cursos",
+              "host": [
+                "{{base_url}}"
+              ],
+              "query": [
+                {
+                  "key": "action",
+                  "value": "cursos"
+                }
+              ]
+            },
+            "description": "Lista los cursos activos disponibles en el catálogo público."
+          },
+          "response": []
+        },
+        {
+          "name": "GET Categorías activas (Éxito 200)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}?action=categorias",
+              "host": [
+                "{{base_url}}"
+              ],
+              "query": [
+                {
+                  "key": "action",
+                  "value": "categorias"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET Configuración de Stripe (Éxito 200 o 503)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}?action=stripe-config",
+              "host": [
+                "{{base_url}}"
+              ],
+              "query": [
+                {
+                  "key": "action",
+                  "value": "stripe-config"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET Acción inexistente (Error 404)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}?action=accion-que-no-existe",
+              "host": [
+                "{{base_url}}"
+              ],
+              "query": [
+                {
+                  "key": "action",
+                  "value": "accion-que-no-existe"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "2. Autenticación y Perfil",
+      "item": [
+        {
+          "name": "POST Registrar usuario (Éxito 201)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Alumno Prueba Postman\",\n  \"email\": \"alumno.postman@test.com\",\n  \"password\": \"AlumnoPro123.\",\n  \"rol\": \"student\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}?action=usuarios",
+              "host": [
+                "{{base_url}}"
+              ],
+              "query": [
+                {
+                  "key": "action",
+                  "value": "usuarios"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST Registrar usuario con contraseña débil (Error 400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Usuario D\\u00e9bil\",\n  \"email\": \"debil.postman@test.com\",\n  \"password\": \"123\",\n  \"rol\": \"student\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}?action=usuarios",
+              "host": [
+                "{{base_url}}"
+              ],
+              "query": [
+                {
+                  "key": "action",
+                  "value": "usuarios"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST Login Estudiante (Éxito 200)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{student_email}}\",\n  \"password\": \"{{student_password}}\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}?action=login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "query": [
+                {
+                  "key": "action",
+                  "value": "login"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST Login con contraseña incorrecta (Error 401)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{student_email}}\",\n  \"password\": \"ClaveIncorrecta999.\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}?action=login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "query": [
+                {
+                  "key": "action",
+                  "value": "login"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET Perfil actual (Éxito 200 con sesión / Error 401 sin sesión)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}?action=perfil",
+              "host": [
+                "{{base_url}}"
+              ],
+              "query": [
+                {
+                  "key": "action",
+                  "value": "perfil"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST Logout (Éxito 200)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            },
+            "url": {
+              "raw": "{{base_url}}?action=logout",
+              "host": [
+                "{{base_url}}"
+              ],
+              "query": [
+                {
+                  "key": "action",
+                  "value": "logout"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "3. Flujo Estudiante (Cursos, Avance y Kardex)",
+      "item": [
+        {
+          "name": "GET Mis cursos inscritos (Requiere sesión student)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}?action=mis-cursos",
+              "host": [
+                "{{base_url}}"
+              ],
+              "query": [
+                {
+                  "key": "action",
+                  "value": "mis-cursos"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET Kardex con filtros (Requiere sesión student)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}?action=kardex&estado_terminado=todos&estado_activo=todos",
+              "host": [
+                "{{base_url}}"
+              ],
+              "query": [
+                {
+                  "key": "action",
+                  "value": "kardex"
+                },
+                {
+                  "key": "estado_terminado",
+                  "value": "todos"
+                },
+                {
+                  "key": "estado_activo",
+                  "value": "todos"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST Inscripción / Compra (Éxito 201 o Error 400/401)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"curso_id\": 1,\n  \"forma_pago\": \"transferencia\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}?action=inscripciones",
+              "host": [
+                "{{base_url}}"
+              ],
+              "query": [
+                {
+                  "key": "action",
+                  "value": "inscripciones"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST Registrar avance de nivel (Error 400 si falta nivel_id)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"completado\": 1\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}?action=avance",
+              "host": [
+                "{{base_url}}"
+              ],
+              "query": [
+                {
+                  "key": "action",
+                  "value": "avance"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "4. Flujo Instructor y Administración (Permisos y Reportes)",
+      "item": [
+        {
+          "name": "POST Login Instructor (Éxito 200)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{teacher_email}}\",\n  \"password\": \"{{teacher_password}}\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}?action=login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "query": [
+                {
+                  "key": "action",
+                  "value": "login"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET Reporte de ventas instructor (Requiere teacher/admin)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}?action=reporte-ventas-instructor&vista=resumen",
+              "host": [
+                "{{base_url}}"
+              ],
+              "query": [
+                {
+                  "key": "action",
+                  "value": "reporte-ventas-instructor"
+                },
+                {
+                  "key": "vista",
+                  "value": "resumen"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST Login Administrador (Éxito 200)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{admin_email}}\",\n  \"password\": \"{{admin_password}}\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}?action=login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "query": [
+                {
+                  "key": "action",
+                  "value": "login"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET Reporte de usuarios activos (Requiere admin / Error 403 si no es admin)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}?action=reporte-usuarios&tipo=estudiantes",
+              "host": [
+                "{{base_url}}"
+              ],
+              "query": [
+                {
+                  "key": "action",
+                  "value": "reporte-usuarios"
+                },
+                {
+                  "key": "tipo",
+                  "value": "estudiantes"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET Pagos pendientes de transferencia (Requiere admin)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}?action=pagos-pendientes",
+              "host": [
+                "{{base_url}}"
+              ],
+              "query": [
+                {
+                  "key": "action",
+                  "value": "pagos-pendientes"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost/Cursotopia/api.php"
+    },
+    {
+      "key": "student_email",
+      "value": "karim@gmail.com"
+    },
+    {
+      "key": "student_password",
+      "value": "Karimpro123."
+    },
+    {
+      "key": "teacher_email",
+      "value": "instructor@cursotopia.test"
+    },
+    {
+      "key": "teacher_password",
+      "value": "ProfePro123."
+    },
+    {
+      "key": "admin_email",
+      "value": "admin@cursotopia.test"
+    },
+    {
+      "key": "admin_password",
+      "value": "AdminPro123."
+    },
+    {
+      "key": "curso_id",
+      "value": "1"
+    },
+    {
+      "key": "categoria_id",
+      "value": "1"
+    },
+    {
+      "key": "nivel_id",
+      "value": "1"
+    },
+    {
+      "key": "pago_id",
+      "value": "1"
+    }
+  ]
+}
